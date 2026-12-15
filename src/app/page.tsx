@@ -97,7 +97,7 @@ function PhoneMockup() {
   ];
   return (
     <div
-      className="mx-auto w-[290px] max-w-full rounded-[2.2rem] border border-white/15 bg-[#0B1220] p-3 shadow-2xl shadow-black/50"
+      className="mx-auto w-[270px] max-w-full rounded-[2.2rem] border border-white/15 bg-[#0B1220] p-3 shadow-2xl shadow-black/50 sm:w-[290px]"
       aria-label="Smart Expense dashboard preview"
       role="img"
     >
@@ -169,26 +169,38 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       {/* Hero */}
       <header className="bg-[#0B1220] bg-[radial-gradient(60rem_30rem_at_80%_-10%,#064E3B_0%,transparent_60%)] text-white">
-        <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
-          <span className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <Image src="/logo.png" alt="Smart Expense logo" width={36} height={36} className="rounded-lg" />
-            Smart Expense
-          </span>
-          <span className="hidden items-center gap-8 text-sm text-slate-300 sm:flex">
-            <a href="#features" className="transition hover:text-white">Features</a>
-            <a href="#premium" className="transition hover:text-white">Premium</a>
-            <a href="#faq" className="transition hover:text-white">FAQ</a>
-            <Link href="/privacy" className="transition hover:text-white">Privacy</Link>
-            <Link href="/support" className="transition hover:text-white">Support</Link>
-          </span>
+        <nav className="mx-auto w-full max-w-6xl px-5 pt-4 pb-3 sm:px-6 sm:py-5">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2.5 font-semibold tracking-tight">
+              <Image src="/logo.png" alt="Smart Expense logo" width={32} height={32} className="rounded-lg sm:h-9 sm:w-9" />
+              Smart Expense
+            </span>
+            <span className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+              <a href="#features" className="transition hover:text-white">Features</a>
+              <a href="#premium" className="transition hover:text-white">Premium</a>
+              <a href="#faq" className="transition hover:text-white">FAQ</a>
+              <Link href="/privacy" className="transition hover:text-white">Privacy</Link>
+              <Link href="/support" className="transition hover:text-white">Support</Link>
+            </span>
+          </div>
+          {/* Mobile: a scrollable link row instead of a hidden menu. */}
+          <div className="-mx-5 mt-3 overflow-x-auto px-5 md:hidden">
+            <ul className="flex gap-5 whitespace-nowrap text-sm text-slate-300">
+              <li><a href="#features" className="transition hover:text-white">Features</a></li>
+              <li><a href="#premium" className="transition hover:text-white">Premium</a></li>
+              <li><a href="#faq" className="transition hover:text-white">FAQ</a></li>
+              <li><Link href="/privacy" className="transition hover:text-white">Privacy</Link></li>
+              <li><Link href="/support" className="transition hover:text-white">Support</Link></li>
+            </ul>
+          </div>
         </nav>
 
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-10 pb-20 lg:grid-cols-2 lg:pt-16">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-8 pb-14 sm:px-6 sm:pt-10 sm:pb-20 lg:grid-cols-2 lg:gap-14 lg:pt-16">
           <div className="text-center lg:text-left">
             <p className="inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
               Local-first · Free to use
             </p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+            <h1 className="mt-5 text-[2rem] font-bold leading-tight tracking-tight sm:text-5xl">
               Your money, tracked on your device first.
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-300 lg:mx-0">
@@ -197,9 +209,9 @@ export default function Home() {
               is free to use; Premium removes the ads and raises the AI
               assistant&rsquo;s daily limits.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4 lg:justify-start">
               <PlayButton />
-              <a href="#features" className="text-sm font-medium text-slate-200 underline-offset-4 transition hover:text-white hover:underline">
+              <a href="#features" className="text-center text-sm font-medium text-slate-200 underline-offset-4 transition hover:text-white hover:underline">
                 See how it works ↓
               </a>
             </div>
@@ -217,8 +229,8 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         {/* Features */}
         <section id="features" className="bg-[#F8FAFC]">
-          <div className="mx-auto w-full max-w-6xl px-6 py-20">
-            <h2 className="text-center text-3xl font-bold tracking-tight text-[#0F172A]">
+          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
+            <h2 className="text-center text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Everything a money tracker should do
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
@@ -255,8 +267,8 @@ export default function Home() {
 
         {/* Privacy-first */}
         <section className="bg-white">
-          <div className="mx-auto w-full max-w-6xl px-6 py-20">
-            <h2 className="text-center text-3xl font-bold tracking-tight text-[#0F172A]">
+          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
+            <h2 className="text-center text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Private by design, backed up by cloud
             </h2>
             <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -298,8 +310,8 @@ export default function Home() {
 
         {/* Premium */}
         <section id="premium" className="bg-[#F8FAFC]">
-          <div className="mx-auto w-full max-w-4xl px-6 py-20">
-            <h2 className="text-center text-3xl font-bold tracking-tight text-[#0F172A]">
+          <div className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 sm:py-20">
+            <h2 className="text-center text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Free means free
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
@@ -340,8 +352,8 @@ export default function Home() {
 
         {/* FAQ */}
         <section id="faq" className="bg-white">
-          <div className="mx-auto w-full max-w-3xl px-6 py-20">
-            <h2 className="text-center text-3xl font-bold tracking-tight text-[#0F172A]">
+          <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-6 sm:py-20">
+            <h2 className="text-center text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Questions, answered
             </h2>
             <div className="mt-10 divide-y divide-slate-200 rounded-3xl border border-slate-200">
@@ -360,7 +372,7 @@ export default function Home() {
 
         {/* Final CTA */}
         <section className="bg-[#0B1220] bg-[radial-gradient(50rem_24rem_at_50%_120%,#064E3B_0%,transparent_65%)] text-white">
-          <div className="mx-auto w-full max-w-3xl px-6 py-20 text-center">
+          <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-6 sm:py-20 text-center">
             <Image src="/logo.png" alt="" width={64} height={64} className="mx-auto rounded-2xl" aria-hidden="true" />
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
               Start tracking today — no subscription needed.
@@ -377,7 +389,7 @@ export default function Home() {
       </main>
 
       <footer className="bg-[#0B1220] text-slate-400">
-        <div className="mx-auto w-full max-w-6xl border-t border-white/10 px-6 py-10">
+        <div className="mx-auto w-full max-w-6xl border-t border-white/10 px-5 py-10 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row">
             <div>
               <span className="flex items-center gap-2 text-slate-200">
@@ -395,7 +407,7 @@ export default function Home() {
                 {SUPPORT_EMAIL}
               </a>
             </div>
-            <nav aria-label="Site" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm">
+            <nav aria-label="Site" className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:gap-x-12">
               <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
               <Link href="/terms" className="transition hover:text-white">Terms of Service</Link>
               <Link href="/delete-account" className="transition hover:text-white">Delete account</Link>

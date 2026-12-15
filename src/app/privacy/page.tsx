@@ -52,7 +52,7 @@ const sections: LegalSection[] = [
           full and are the authoritative version.
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-300 text-slate-700">
                 <th className="py-2 pr-3 font-semibold">Data</th>
@@ -396,7 +396,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-300 text-slate-700">
                 <th className="py-2 pr-3 font-semibold">Data</th>

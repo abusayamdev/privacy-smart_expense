@@ -26,7 +26,7 @@ export function LegalPage({
   return (
     <div className="flex flex-1 flex-col bg-white">
       <header className="border-b border-slate-200">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-6 py-5">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6 sm:py-5">
           <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-[#0F172A]">
             <Image src="/logo.png" alt="" width={32} height={32} className="rounded-lg" aria-hidden="true" />
             {APP_NAME}
@@ -35,7 +35,7 @@ export function LegalPage({
             ← Back to home
           </Link>
         </div>
-        <nav className="mx-auto w-full max-w-3xl overflow-x-auto px-6 pb-3">
+        <nav className="mx-auto w-full max-w-3xl overflow-x-auto px-5 pb-3 sm:px-6">
           <ul className="flex gap-5 whitespace-nowrap text-sm text-slate-500">
             {legalLinks.map((link) => (
               <li key={link.href}>
@@ -48,10 +48,10 @@ export function LegalPage({
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-6 py-12">
-        <h1 className="text-3xl font-bold tracking-tight text-[#0F172A]">{title}</h1>
+      <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-6 sm:py-12">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">{title}</h1>
         <p className="mt-2 text-sm text-slate-500">Last updated: {LAST_UPDATED}</p>
-        {intro ? <div className="mt-6 space-y-3 leading-relaxed text-slate-600">{intro}</div> : null}
+        {intro ? <div className="mt-6 space-y-3 break-words leading-relaxed text-slate-600">{intro}</div> : null}
 
         {showContents ? (
           <nav aria-label="Contents" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
@@ -74,7 +74,7 @@ export function LegalPage({
               <h2 className="text-lg font-semibold text-[#0F172A]">
                 {index + 1}. {section.title}
               </h2>
-              <div className="mt-3 space-y-3 leading-relaxed text-slate-600 [&_a]:font-medium [&_a]:text-[#16A34A] [&_a]:underline-offset-4 [&_a:hover]:underline [&_li]:mb-1.5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_strong]:text-slate-800 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
+              <div className="mt-3 space-y-3 break-words leading-relaxed text-slate-600 [&_a]:font-medium [&_a]:text-[#16A34A] [&_a]:underline-offset-4 [&_a:hover]:underline [&_li]:mb-1.5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_strong]:text-slate-800 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
                 {section.body}
               </div>
             </section>
@@ -83,7 +83,7 @@ export function LegalPage({
       </main>
 
       <footer className="border-t border-slate-200">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-slate-500 sm:flex-row">
+        <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
           <span>© 2026 {APP_NAME}</span>
           <span className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {legalLinks.map((link) => (

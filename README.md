@@ -11,16 +11,15 @@ landing page plus every page Google Play asks for.
 | `/terms`          | Terms of Service                             | Optional, recommended       |
 | `/support`        | Support and contact                          | Store listing contact       |
 
-## Step 1 — edit `src/site.ts`
+## Step 1 — finish `src/site.ts`
 
-Every page reads from this one file. Replace:
+The developer name (`BonnaDev`) and support email
+(`support.bonnadev@gmail.com`) are already set. Still replace:
 
 - `SITE_URL` — the domain the site is deployed on (no trailing slash).
-- `SUPPORT_EMAIL` — real inbox. Currently `support@example.com`.
-- `DEVELOPER_NAME` — must match the developer name on the Play listing.
+  `https://smart-expense.example.com` is a placeholder.
 - `PLAY_STORE_URL` — built from the package name; confirm it resolves.
-- `JURISDICTION` — used in the Terms.
-- `LAST_UPDATED` — date shown on each legal page.
+- `JURISDICTION` / `LAST_UPDATED` — used in the Terms and the legal headers.
 
 `URLS` below them derives the exact URLs to paste into Play Console.
 
