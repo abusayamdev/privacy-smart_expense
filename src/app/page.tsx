@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PLAY_STORE_URL } from "../site";
+import { PLAY_STORE_URL, APP_NAME, DEVELOPER_NAME, PACKAGE_NAME, SUPPORT_EMAIL } from "../site";
 
 const features = [
   {
@@ -33,12 +33,22 @@ const features = [
     text: "Sensible defaults to start with, plus custom categories with your own icon and colour — so the app matches how you actually spend, not someone else's chart of accounts.",
     icon: "M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7zM9 12l2 2 4-4",
   },
+  {
+    title: "Debts and reminders",
+    text: "Record money you lent or borrowed, with escalating reminders before a due date, plus a daily nudge to log the day's spending and a reminder before each savings goal deadline.",
+    icon: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  },
+  {
+    title: "Built-in AI assistant",
+    text: "Ask questions about your own spending and get answers in the app, with a daily free quota and higher limits for Premium. Questions are never stored on our servers.",
+    icon: "M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  },
 ];
 
 const faqs = [
   {
     q: "Is Smart Expense really free?",
-    a: "Yes. Every feature — budgets, goals, analytics, reports, multi-currency and cloud backup — is free. The free version shows ads to cover running costs. Premium is an optional subscription that only removes those ads; it unlocks nothing else.",
+    a: "Yes. Budgets, goals, analytics, reports, multi-currency and cloud backup are all free. The free version shows ads to cover running costs and gives the AI assistant a smaller daily quota. Premium is an optional subscription that removes the ads and raises those limits.",
   },
   {
     q: "Does it work offline?",
@@ -58,7 +68,7 @@ const faqs = [
   },
   {
     q: "What does Premium actually do?",
-    a: "Premium removes ads. That's it. No features are locked behind it, and the subscription is managed through Google Play.",
+    a: "It removes every ad and raises the AI assistant's daily limits, including access to the premium models. Everything else in the app works the same without it. The subscription is managed through Google Play.",
   },
 ];
 
@@ -169,21 +179,23 @@ export default function Home() {
             <a href="#premium" className="transition hover:text-white">Premium</a>
             <a href="#faq" className="transition hover:text-white">FAQ</a>
             <Link href="/privacy" className="transition hover:text-white">Privacy</Link>
+            <Link href="/support" className="transition hover:text-white">Support</Link>
           </span>
         </nav>
 
         <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-10 pb-20 lg:grid-cols-2 lg:pt-16">
           <div className="text-center lg:text-left">
             <p className="inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              Local-first · Every feature free
+              Local-first · Free to use
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
               Your money, tracked on your device first.
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-300 lg:mx-0">
               Smart Expense tracks income, expenses, budgets, savings goals and
-              accounts — with analytics and PDF/Excel reports included. No
-              feature is locked behind a paywall. Premium only removes ads.
+              accounts — with analytics and PDF/Excel reports included. Every tool
+              is free to use; Premium removes the ads and raises the AI
+              assistant&rsquo;s daily limits.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <PlayButton />
@@ -192,7 +204,7 @@ export default function Home() {
               </a>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400 lg:justify-start">
-              <li>✓ All features free</li>
+              <li>✓ Every tool free</li>
               <li>✓ Works offline</li>
               <li>✓ 60+ currencies</li>
               <li>✓ Cloud backup</li>
@@ -291,18 +303,18 @@ export default function Home() {
               Free means free
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
-              Ads keep the free app running. Premium is one simple choice: pay a
-              little to make them go away.
+              Ads keep the free app running. Premium removes them and raises the
+              AI assistant&rsquo;s daily limits.
             </p>
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               <article className="rounded-3xl border border-slate-200 bg-white p-8">
                 <h3 className="text-lg font-semibold text-[#0F172A]">Free</h3>
                 <p className="mt-1 text-4xl font-bold text-[#0F172A]">$0</p>
                 <ul className="mt-6 space-y-3 text-slate-600">
-                  <li>✓ Every feature, unlocked</li>
+                  <li>✓ Every tool, unlocked</li>
                   <li>✓ Budgets, goals, analytics, reports</li>
                   <li>✓ Multi-currency &amp; cloud backup</li>
-                  <li className="text-slate-500">Ads shown</li>
+                  <li className="text-slate-500">Ads shown · smaller AI quota</li>
                 </ul>
                 <PlayButton className="mt-8 w-full justify-center" />
               </article>
@@ -317,8 +329,8 @@ export default function Home() {
                 <ul className="mt-6 space-y-3 text-slate-200">
                   <li>✓ Everything in Free</li>
                   <li>✓ No ads, ever</li>
+                  <li>✓ Higher AI limits and premium models</li>
                   <li>✓ Cancel anytime in Google Play</li>
-                  <li className="text-slate-400">No extra features locked behind it</li>
                 </ul>
                 <PlayButton className="mt-8 w-full justify-center" />
               </article>
@@ -351,7 +363,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-3xl px-6 py-20 text-center">
             <Image src="/logo.png" alt="" width={64} height={64} className="mx-auto rounded-2xl" aria-hidden="true" />
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
-              Start tracking today — free, in full.
+              Start tracking today — no subscription needed.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-slate-300">
               No paywall waiting for you after the first week. Just your money,
@@ -365,17 +377,42 @@ export default function Home() {
       </main>
 
       <footer className="bg-[#0B1220] text-slate-400">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-8 text-sm sm:flex-row">
-          <span className="flex items-center gap-2">
-            <Image src="/logo.png" alt="" width={24} height={24} className="rounded" aria-hidden="true" />
-            © 2026 Smart Expense
-          </span>
-          <span className="flex items-center gap-6">
-            <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
-            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
-              Google Play
-            </a>
-          </span>
+        <div className="mx-auto w-full max-w-6xl border-t border-white/10 px-6 py-10">
+          <div className="flex flex-col items-start justify-between gap-8 sm:flex-row">
+            <div>
+              <span className="flex items-center gap-2 text-slate-200">
+                <Image src="/logo.png" alt="" width={26} height={26} className="rounded" aria-hidden="true" />
+                {APP_NAME}
+              </span>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed">
+                A local-first personal finance tracker for Android. Every feature
+                free; Premium removes ads.
+              </p>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="mt-3 inline-block text-sm text-slate-300 underline-offset-4 hover:text-white hover:underline"
+              >
+                {SUPPORT_EMAIL}
+              </a>
+            </div>
+            <nav aria-label="Site" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm">
+              <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
+              <Link href="/terms" className="transition hover:text-white">Terms of Service</Link>
+              <Link href="/delete-account" className="transition hover:text-white">Delete account</Link>
+              <Link href="/support" className="transition hover:text-white">Support</Link>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                Google Play
+              </a>
+            </nav>
+          </div>
+          <p className="mt-8 border-t border-white/10 pt-6 text-xs">
+            © 2026 {APP_NAME} · {DEVELOPER_NAME} · Package {PACKAGE_NAME}
+          </p>
         </div>
       </footer>
     </div>
