@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   title: "Smart Expense — Personal finance tracker, every feature free",
   description:
     "Smart Expense is a local-first personal finance tracker. Track income and expenses, budgets, savings goals, accounts and multi-currency balances. Every tool is free; Premium removes ads and raises the AI assistant's limits.",
-  icons: { icon: "/logo.png" },
   openGraph: {
     title: "Smart Expense — Personal finance, tracked on your device",
     description:
